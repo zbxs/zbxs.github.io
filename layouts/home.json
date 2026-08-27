@@ -1,0 +1,17 @@
+{{- $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections -}}
+{{- $result := slice -}}
+{{- range $pages.ByDate.Reverse -}}
+    {{- $result = $result | append (dict
+        "title" .Title
+        "date" (.Date.Format "2006-01-02")
+        "timestamp" .Date.Unix
+        "year" (.Date.Format "2006")
+        "permalink" .RelPermalink
+        "description" (default "" .Params.description)
+        "content" .Plain
+        "categories" (default (slice) .Params.categories)
+        "tags" (default (slice) .Params.tags)
+    ) -}}
+{{- end -}}
+{{- jsonify $result -}}
+

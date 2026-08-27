@@ -1,0 +1,86 @@
+{{- $context := .Context -}}
+{{- $posts := where $context.Site.RegularPages "Section" "post" -}}
+{{- $counts := newScratch -}}
+{{- $yearCounts := newScratch -}}
+{{- range $posts -}}
+    {{- $key := .Date.Format "2006-01-02" -}}
+    {{- $year := .Date.Format "2006" -}}
+    {{- $counts.Set $key (add (default 0 ($counts.Get $key)) 1) -}}
+    {{- $yearCounts.Set $year (add (default 0 ($yearCounts.Get $year)) 1) -}}
+{{- end -}}
+{{- $today := now -}}
+{{- $currentYear := $today.Format "2006" -}}
+{{- $years := slice $currentYear -}}
+{{- range $posts.GroupByDate "2006" -}}
+    {{- if ne .Key $currentYear -}}
+        {{- $years = $years | append .Key -}}
+    {{- end -}}
+{{- end -}}
+
+<section class="widget blog-heatmap" aria-labelledby="blog-heatmap-title" data-blog-heatmap>
+    <div class="widget-icon">{{ partial "helper/icon" "date" }}</div>
+    <div class="blog-heatmap__title-row">
+        <h2 class="widget-title section-title" id="blog-heatmap-title">学习贡献</h2>
+        <select class="blog-heatmap__year-select" aria-label="选择热力图年份" data-heatmap-year-select>
+            {{- range $years -}}
+                {{- $yearCount := default 0 ($yearCounts.Get .) -}}
+                <option value="{{ . }}" data-count="{{ $yearCount }}"{{ if eq . $currentYear }} selected{{ end }}>{{ . }} 年</option>
+            {{- end -}}
+        </select>
+    </div>
+    <p class="blog-heatmap__summary" data-heatmap-summary>{{ $currentYear }} 年发布 {{ default 0 ($yearCounts.Get $currentYear) }} 篇文章</p>
+
+    {{- range $years -}}
+        {{- $year := . -}}
+        {{- $calendarStart := time (printf "%s-01-01" $year) -}}
+        {{- $calendarEnd := time (printf "%s-12-31" $year) -}}
+        {{- $gridStart := $calendarStart.AddDate 0 0 (mul -1 (int $calendarStart.Weekday)) -}}
+        {{- $gridEnd := $calendarEnd.AddDate 0 0 (sub 6 (int $calendarEnd.Weekday)) -}}
+        {{- $totalDays := add 1 (div (sub $gridEnd.Unix $gridStart.Unix) 86400) -}}
+        {{- $weekCount := div $totalDays 7 -}}
+        <div class="blog-heatmap__panel" data-heatmap-year="{{ $year }}"{{ if ne $year $currentYear }} hidden{{ end }} style="--heatmap-weeks: {{ $weekCount }}">
+            <div class="blog-heatmap__months" aria-hidden="true">
+                {{- range seq 1 12 -}}
+                    {{- $monthDate := time (printf "%s-%02d-01" $year .) -}}
+                    {{- $monthOffset := div (sub $monthDate.Unix $gridStart.Unix) 86400 -}}
+                    {{- $monthColumn := add 1 (div $monthOffset 7) -}}
+                    <span style="grid-column: {{ $monthColumn }}">{{ . }}月</span>
+                {{- end -}}
+            </div>
+            <div class="blog-heatmap__body">
+                <div class="blog-heatmap__weekdays" aria-hidden="true">
+                    <span style="grid-row: 2">一</span>
+                    <span style="grid-row: 4">三</span>
+                    <span style="grid-row: 6">五</span>
+                </div>
+                <div class="blog-heatmap__scroll" role="img" aria-label="{{ $year }} 年博客发布热力图，纵向从星期日到星期六，横向从一月到十二月">
+                    <div class="blog-heatmap__grid">
+                        {{- range seq 0 (sub $totalDays 1) -}}
+                            {{- $day := $gridStart.AddDate 0 0 . -}}
+                            {{- $key := $day.Format "2006-01-02" -}}
+                            {{- $count := default 0 ($counts.Get $key) -}}
+                            {{- $isOutside := ne ($day.Format "2006") $year -}}
+                            {{- $level := 0 -}}
+                            {{- if ge $count 4 }}{{ $level = 4 }}
+                            {{- else if ge $count 3 }}{{ $level = 3 }}
+                            {{- else if ge $count 2 }}{{ $level = 2 }}
+                            {{- else if ge $count 1 }}{{ $level = 1 }}{{ end -}}
+                            <span class="blog-heatmap__day level-{{ $level }}{{ if $isOutside }} is-outside{{ else if $day.After $today }} is-future{{ end }}"
+                                {{- if $isOutside }} aria-hidden="true"
+                                {{- else }} data-tooltip="{{ $key }} · {{ $count }} 篇" title="{{ $key }}：{{ $count }} 篇" aria-label="{{ $key }}，{{ $count }} 篇文章"
+                                {{- end }}></span>
+                        {{- end -}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{- end -}}
+
+    <div class="blog-heatmap__legend" aria-hidden="true">
+        <span>少</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><span>多</span>
+    </div>
+</section>
+
+{{- $opts := dict "minify" hugo.IsProduction -}}
+{{- $heatmapScript := resources.Get "ts/blog-heatmap.ts" | js.Build $opts -}}
+<script src="{{ $heatmapScript.RelPermalink }}" defer></script>

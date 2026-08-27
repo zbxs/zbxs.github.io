@@ -1,0 +1,76 @@
+mainSections = ["post"]
+rssFullContent = true
+description = "记录学习过程、方法与阶段性成果，在持续输出中获得正反馈。"
+favicon = ""
+SortBy = "date"
+
+[footer]
+    since = 2026
+    customText = '<span id="busuanzi_container_site_pv" class="site-counter">累计访问 <span id="busuanzi_value_site_pv">--</span> 次</span> · <span id="busuanzi_container_site_uv" class="site-counter">访客 <span id="busuanzi_value_site_uv">--</span> 人</span>'
+
+[dateFormat]
+    published = "2006-01-02"
+    lastUpdated = "2006-01-02"
+
+[sidebar]
+    compact = false
+    emoji = "📚"
+    subtitle = "把学到的东西，写成以后还能用的答案。"
+    avatar = ""
+
+[article]
+    headingAnchor = true
+    math = true
+    toc = true
+    readingTime = true
+
+    [article.list]
+        showTags = true
+
+    [article.license]
+        enabled = true
+        default = "除特别说明外，本文采用 CC BY-NC-SA 4.0 许可协议。"
+
+    [article.mermaid]
+        look = "classic"
+        lightTheme = "default"
+        darkTheme = "dark"
+        securityLevel = "strict"
+        htmlLabels = true
+        transparentBackground = false
+
+[widgets]
+    homepage = [
+        { type = "post-filter" },
+        { type = "blog-heatmap" },
+    ]
+    page = [{ type = "toc" }]
+
+[colorScheme]
+    toggle = true
+    default = "auto"
+
+[opengraph.twitter]
+    site = ""
+    card = "summary_large_image"
+
+# Giscus 将评论与点赞反应保存在 GitHub Discussions 中。
+# 完成 README 中的“一次性启用 Giscus”后，把 enabled 改为 true 并填入两个 ID。
+[comments]
+    enabled = false
+    provider = "giscus"
+
+    [comments.giscus]
+        repo = "zbxs/zbxs.github.io"
+        repoID = ""
+        category = "Announcements"
+        categoryID = ""
+        mapping = "pathname"
+        lightTheme = "light"
+        darkTheme = "dark_dimmed"
+        reactionsEnabled = 1
+        emitMetadata = 0
+        inputPosition = "top"
+        lang = "zh-CN"
+        strict = 1
+        loading = "lazy"

@@ -1,0 +1,22 @@
+baseurl = "https://zbxs.github.io/"
+languageCode = "zh-cn"
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+title = "持续学习笔记"
+theme = "hugo-theme-stack"
+copyright = "zbxs"
+enableRobotsTXT = true
+
+[pagination]
+    pagerSize = 8
+
+[permalinks]
+    post = "/posts/:contentbasename/"
+    page = "/:slug/"
+
+[taxonomies]
+    tag = "tags"
+    category = "categories"
+
+[outputs]
+    home = ["HTML", "RSS", "JSON"]

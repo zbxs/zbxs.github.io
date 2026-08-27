@@ -1,0 +1,26 @@
+{{- $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections -}}
+{{- if gt (len $pages) 1 -}}
+<aside class="context-navigation" data-context-navigation data-current-url="{{ .RelPermalink }}" data-index-url="{{ `index.json` | relURL }}" hidden>
+    <div class="context-navigation__heading">
+        <h2 class="section-title">继续阅读</h2>
+        <p data-context-label></p>
+    </div>
+    <nav class="context-navigation__links" aria-label="当前范围内的上一篇和下一篇">
+        <a class="context-navigation__link context-navigation__link--newer" data-context-newer hidden>
+            <span>上一篇 · 较新</span>
+            <strong data-context-newer-title></strong>
+            <time data-context-newer-date></time>
+        </a>
+        <a class="context-navigation__link context-navigation__link--older" data-context-older hidden>
+            <span>下一篇 · 较早</span>
+            <strong data-context-older-title></strong>
+            <time data-context-older-date></time>
+        </a>
+    </nav>
+    <p class="context-navigation__only" data-context-only hidden></p>
+</aside>
+
+{{- $opts := dict "minify" hugo.IsProduction -}}
+{{- $navigationScript := resources.Get "ts/context-navigation.ts" | js.Build $opts -}}
+<script src="{{ $navigationScript.RelPermalink }}" defer></script>
+{{- end -}}

@@ -1,0 +1,30 @@
+{{ define "main" }}
+    {{- $paginator := partial "helper/paginator.html" . -}}
+    <section id="post-filter-results" class="post-filter-results hidden" aria-live="polite" aria-label="检索结果">
+        <h3 class="post-filter-results__title section-title"></h3>
+        <div class="post-filter-results__list article-list--compact"></div>
+    </section>
+
+    <div id="default-post-feed">
+        <section class="article-list" aria-label="最新文章">
+            {{ range $paginator.Pages }}
+                {{ partial "article-list/default" . }}
+            {{ end }}
+        </section>
+
+        {{- partial "pagination.html" . -}}
+    </div>
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}
+
+{{ define "head" }}
+    {{- with .OutputFormats.Get "json" -}}
+        <link rel="preload" href="{{ .RelPermalink }}" as="fetch" crossorigin="anonymous">
+    {{- end -}}
+{{ end }}
+
+{{ define "body-class" }}template-home-filter{{ end }}

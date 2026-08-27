@@ -1,0 +1,55 @@
+{{- $context := .Context -}}
+{{- $pages := where $context.Site.RegularPages "Type" "in" $context.Site.Params.mainSections -}}
+<section class="widget post-filter" aria-labelledby="post-filter-title">
+    <div class="widget-icon">{{ partial "helper/icon" "search" }}</div>
+    <h2 class="widget-title section-title" id="post-filter-title">文章检索</h2>
+
+    <form id="post-filter-form" data-index-url="{{ `index.json` | relURL }}">
+        <div class="search-form widget post-filter__keyword">
+            <p>
+                <label for="post-filter-keyword">搜索文章</label>
+                <input id="post-filter-keyword" name="keyword" type="search" autocomplete="off" placeholder="标题、摘要或正文关键词">
+            </p>
+            <button type="submit" title="搜索">{{ partial "helper/icon" "search" }}</button>
+        </div>
+
+        <div class="post-filter__facets">
+            <label class="post-filter__field" for="post-filter-year">
+                <span>时间</span>
+                <select id="post-filter-year" name="year">
+                    <option value="">全部年份</option>
+                    {{- range $pages.GroupByDate "2006" }}
+                    <option value="{{ .Key }}">{{ .Key }}</option>
+                    {{- end }}
+                </select>
+            </label>
+
+            <label class="post-filter__field" for="post-filter-category">
+                <span>种类</span>
+                <select id="post-filter-category" name="category">
+                    <option value="">全部种类</option>
+                    {{- range $context.Site.Taxonomies.categories.ByCount }}
+                    <option value="{{ .Page.Title }}">{{ .Page.Title }}</option>
+                    {{- end }}
+                </select>
+            </label>
+
+            <label class="post-filter__field" for="post-filter-tag">
+                <span>标签</span>
+                <select id="post-filter-tag" name="tag">
+                    <option value="">全部标签</option>
+                    {{- range $context.Site.Taxonomies.tags.ByCount }}
+                    <option value="{{ .Page.Title }}">{{ .Page.Title }}</option>
+                    {{- end }}
+                </select>
+            </label>
+
+            <button class="post-filter__reset" type="reset">清除条件</button>
+        </div>
+    </form>
+</section>
+
+{{- $opts := dict "minify" hugo.IsProduction -}}
+{{- $filterScript := resources.Get "ts/post-filter.ts" | js.Build $opts -}}
+<script src="{{ $filterScript.RelPermalink }}" defer></script>
+

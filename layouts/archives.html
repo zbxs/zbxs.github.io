@@ -1,0 +1,44 @@
+{{ define "body-class" }}template-archives{{ end }}
+{{ define "main" }}
+    <header>
+        {{- $categoryTaxonomy := $.Site.GetPage "taxonomyTerm" "categories" -}}
+        {{- $categories := $categoryTaxonomy.Pages -}}
+        {{- if $categories -}}
+        <h2 class="section-title">种类</h2>
+        <div class="subsection-list">
+            <div class="article-list--tile">
+                {{ range $categories }}{{ partial "article-list/tile" . }}{{ end }}
+            </div>
+        </div>
+        {{- end -}}
+
+        {{- $tagTaxonomy := $.Site.GetPage "taxonomyTerm" "tags" -}}
+        {{- $tags := $tagTaxonomy.Pages -}}
+        {{- if $tags -}}
+        <section class="archive-tags" aria-labelledby="archive-tags-title">
+            <h2 class="section-title" id="archive-tags-title">标签</h2>
+            <div class="archive-tags__list">
+                {{- range $tags.ByTitle -}}
+                    <a href="{{ .RelPermalink }}"><span>{{ .Title }}</span><small>{{ len .Pages }}</small></a>
+                {{- end -}}
+            </div>
+        </section>
+        {{- end -}}
+    </header>
+
+    {{- $pages := partial "helper/pages.html" .Site.Home -}}
+    {{- range $pages.GroupByDate "2006" -}}
+        {{- $year := .Key -}}
+        {{- $id := lower (replace $year " " "-") -}}
+        <div class="archives-group" id="{{ $id }}">
+            <h2 class="archives-date section-title"><a href="{{ $.RelPermalink }}#{{ $id }}">{{ $year }}</a></h2>
+            <div class="article-list--compact">
+                {{- range .Pages -}}
+                    {{ partial "article-list/compact-context" (dict "Page" . "Scope" "year" "Value" $year) }}
+                {{- end -}}
+            </div>
+        </div>
+    {{- end -}}
+
+    {{ partialCached "footer/footer" . }}
+{{ end }}

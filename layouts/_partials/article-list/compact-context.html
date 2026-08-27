@@ -1,0 +1,48 @@
+{{- $page := .Page -}}
+{{- $query := querify "scope" .Scope "value" .Value -}}
+{{- $href := printf "%s?%s" $page.RelPermalink $query -}}
+<article>
+    <a href="{{ $href | safeURL }}">
+        <div class="article-details">
+            <h2 class="article-title">{{- $page.Title -}}</h2>
+
+            {{- $description := $page.Params.description -}}
+            {{- if or $description (not $page.Date.IsZero) -}}
+                <footer class="article-meta">
+                    {{- if not $page.Date.IsZero -}}
+                        <time datetime="{{ $page.Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                            {{- $page.Date | time.Format $page.Site.Params.dateFormat.published -}}
+                        </time>
+                    {{- else -}}
+                        <span class="article-description">{{- $description -}}</span>
+                    {{- end -}}
+                </footer>
+            {{- end -}}
+        </div>
+
+        {{- with $page.Params.tags -}}
+        <div class="archive-entry-tags" aria-label="文章标签">
+            {{- range . }}<span>{{ . }}</span>{{- end }}
+        </div>
+        {{- end -}}
+
+        {{- $image := partial "helper/image" (dict "Image" $page.Params.image "Resources" $page.Resources "Context" $page) -}}
+        {{- if $image -}}
+        <div class="article-image">
+            {{ partial "helper/thumbnail-image" (dict
+                "Resource" $image.Resource
+                "Width" 60
+                "Height" 60
+                "Resize" $page.Site.Params.ImageProcessing.Thumbnail.Enabled
+                "Attributes" (dict
+                    "src" $image.Permalink
+                    "alt" $page.Title
+                    "loading" "lazy"
+                    "width" $image.Width
+                    "height" $image.Height
+                )
+            ) }}
+        </div>
+        {{- end -}}
+    </a>
+</article>

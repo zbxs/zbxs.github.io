@@ -1,0 +1,6 @@
+{
+  "origins": ["https://zbxs.github.io"],
+  "originsRegex": ["http://localhost:[0-9]+"],
+  "defaultCommentOrder": "newest"
+}
+
