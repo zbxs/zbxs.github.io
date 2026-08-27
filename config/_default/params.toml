@@ -6,7 +6,7 @@ SortBy = "date"
 
 [footer]
     since = 2026
-    customText = '<span id="busuanzi_container_site_pv" class="site-counter">累计访问 <span id="busuanzi_value_site_pv">--</span> 次</span> · <span id="busuanzi_container_site_uv" class="site-counter">访客 <span id="busuanzi_value_site_uv">--</span> 人</span>'
+    customText = '<span class="site-counter">累计访问 <span id="busuanzi_site_pv">--</span> 次</span> · <span class="site-counter">访客 <span id="busuanzi_site_uv">--</span> 人</span>'
 
 [dateFormat]
     published = "2006-01-02"

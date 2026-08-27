@@ -140,7 +140,7 @@ git remote set-url origin https://github.com/zbxs/zbxs.github.io.git
 
 ## 关于访问量与热力图
 
-- 访问量使用第三方“不蒜子”服务，因为 GitHub Pages 不运行后端。它开箱即用，但准确性、可用性和隐私策略受第三方影响。若不需要，删除 `layouts/_partials/footer/custom.html`，并清空 `params.toml` 中的 `footer.customText`。
+- 访问量使用第三方“不蒜子”新版服务，因为 GitHub Pages 不运行后端。它开箱即用，但准确性、可用性和隐私策略受第三方影响；服务不可用时页脚保留 `--`，不会阻塞网页。若不需要，删除 `layouts/_partials/footer/custom.html`，并清空 `params.toml` 中的 `footer.customText`。
 - “学习贡献”热力图按自然年统计博客发布日期，默认显示今年，并可在标题右侧切换有文章的往年。它统计的是博客文章，不是 GitHub commit 数，因此无需令牌或额外服务，也更贴合“持续输出”的目标。
 - 如果以后需要更完整的匿名分析，可替换为 GoatCounter、Umami 或 Cloudflare Web Analytics；这通常需要注册相应服务。
 
